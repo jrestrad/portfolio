@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacob Estrada Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an MIS student, split into tabs for Intro to AI coursework, case competitions, web development and an about page. AI projects read like model cards with a problem statement, solution, results and limitations, and the case competition tab shows team photos, pitch deck links and a printable workflow card. Mint and black design with a route diagram of the AI lifecycle. Also known as a student project portfolio or resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a student portfolio an employer skims in a minute
+   IDEA a stack of AI "model cards", the one-page spec sheets AI teams write: intended use, results, limitations
+   PICTURE the AI lifecycle drawn as one bold route with five stations, one per project, on a mint field
+   COLOUR white and near-black, one full field of mint #b8f5d0; night is black with mint as ink
+   TYPE Space Grotesk 700 for names and titles, Inter for text
+   LAYOUT name bar and tabs on top; each tab is its own page; phone: route turns vertical, columns stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0b0b0c,#f2f2f2);--soft:light-dark(#55575c,#a7a9ad);--line:light-dark(#dcdcdc,#2a2a2a);--mint:#b8f5d0;--mintdeep:light-dark(#0f7a43,#b8f5d0);--card:light-dark(#ffffff,#121212);--onmint:#0b0b0c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mintdeep);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;text-decoration:none;padding:8px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{text-decoration:none;color:var(--soft);font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;min-height:40px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--mint);color:var(--onmint)}
+@media(max-width:600px){.top{position:static}.tabs a{padding:8px 11px;font-size:14px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#ai">Jacob Estrada</a>
+    <nav class="tabs" aria-label="Portfolio sections"><a href="#ai">Intro to AI</a><a href="#cases">Case competitions</a><a href="#webdev">Web development</a><a href="#about">About</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="view" id="ai">
+<style>
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:16px}
+.pitch{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.pitch p{margin:0;max-width:62ch;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;border-left:1px solid var(--line);padding-left:24px}
+.facts b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;line-height:1.1}
+.facts span{color:var(--soft);font-size:14px}
+@media(max-width:760px){.pitch{grid-template-columns:minmax(0,1fr)}.facts{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <h1>Intro to AI<br>Fall 2026 projects</h1>
+    <div class="pitch">
+      <p>I'm a senior MIS major with a Finance minor at the University of Houston's C. T. Bauer College of Business, graduating May 2027. This semester in Intro to AI I worked through four projects, from evaluating a computer vision tool to taking apart a $304 million model failure. Each one below lists the problem, what I did, how well it worked, and where it falls short. I want to bring this kind of thinking to tech consulting and business analyst work.</p>
+      <div class="facts">
+        <div><b>4</b><span>projects in Intro to AI</span></div>
+        <div><b>1</b><span>working chatbot I built and demoed live</span></div>
+        <div><b>2</b><span>first-place case competition wins in 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.route{background:var(--mint);color:var(--onmint)}
+.route h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.route .sub{margin:0 0 28px;max-width:60ch}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;left:12.5%;right:12.5%;top:34px;height:8px;background:var(--onmint);border-radius:4px}
+.token{position:absolute;top:28px;left:12.5%;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--onmint);animation:ride 9s ease-in-out infinite}
+@keyframes ride{0%,8%{left:calc(12.5% - 10px)}92%,100%{left:calc(87.5% - 10px)}}
+.stops li{position:relative;text-align:center;padding:0 6px}
+.stops a{display:block;text-decoration:none;border-radius:12px;padding:8px 4px 10px}
+.stops a:hover,.stops a:focus-visible{background:rgba(255,255,255,.45);outline:none}
+.dot{display:block;width:60px;height:60px;margin:0 auto 12px;border-radius:50%;background:#fff;border:8px solid var(--onmint);position:relative;z-index:1;display:grid;place-items:center}
+.dot svg{width:24px;height:24px}
+.stage{display:block;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px}
+.proj{display:block;font-size:14px;line-height:1.35}
+.ch{display:block;font-size:13px;opacity:.75;margin-top:4px}
+@media(max-width:700px){
+ .stops{grid-template-columns:minmax(0,1fr);gap:6px}
+ .stops::before{left:26px;right:auto;top:30px;bottom:30px;width:8px;height:auto}
+ .token{display:none}
+ .stops li{text-align:left;padding:0}
+ .stops a{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:14px;align-items:center;padding:4px}
+ .dot{grid-row:span 3;margin:0}
+}
+</style>
+<section class="band route" aria-labelledby="route-h">
+  <div class="wrap">
+    <h2 id="route-h">One route through the AI lifecycle</h2>
+    <p class="sub">The four projects follow how an AI system actually lives: the model sees and decides, people need to understand how it decides, users talk to it, and someone has to govern it after launch.</p>
+    <ol class="stops">
+      <span class="token" aria-hidden="true"></span>
+      <li><a href="#p-see"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="2.4"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="stage">See</span><span class="proj">Roboflow computer vision</span><span class="ch">Chapter 5</span></a></li>
+      <li><a href="#p-explain"><span class="dot"><svg viewBox="0 0 24 24" fill="#0b0b0c"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.6" stroke="#fff" stroke-width="2" fill="none"/><circle cx="12" cy="16" r="1.1" fill="#fff"/></svg></span><span class="stage">Explain</span><span class="proj">PredPol black box case</span><span class="ch">Chapter 6</span></a></li>
+      <li><a href="#p-converse"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="2.4"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="stage">Converse</span><span class="proj">VA Appraisal Helper chatbot</span><span class="ch">Chapter 9</span></a></li>
+      <li><a href="#p-govern"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="2.4"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="stage">Govern</span><span class="proj">Zillow Offers model drift</span><span class="ch">Final project</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.list h2.sec{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.list .lead{color:var(--soft);margin:0 0 28px;max-width:66ch}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:28px;overflow:hidden}
+.card header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start;padding:22px clamp(18px,3vw,32px);border-bottom:1px solid var(--line)}
+.card h3{font-size:clamp(24px,3vw,32px)}
+.meta{color:var(--soft);font-size:14px;margin-top:6px}
+.tag{background:var(--mint);color:var(--onmint);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.spec>div{padding:20px clamp(18px,3vw,32px);border-bottom:1px solid var(--line)}
+.spec>div:nth-child(odd){border-right:1px solid var(--line)}
+.spec h4{margin:0 0 8px;font-family:"Space Grotesk",sans-serif;font-size:17px}
+.spec p{margin:0 0 10px}
+.spec p:last-child,.spec ul:last-child{margin-bottom:0}
+.spec ul{margin:0 0 10px;padding-left:20px}
+.spec li{margin-bottom:4px}
+.full{grid-column:1/-1;border-right:0!important}
+.skills{display:flex;flex-wrap:wrap;gap:8px;padding:16px clamp(18px,3vw,32px)}
+.skills span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin:4px 0 12px}
+.big b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3vw,34px);line-height:1.1;white-space:nowrap}
+.big span{font-size:14px;color:var(--soft)}
+.bars{margin:6px 0 4px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin-bottom:8px;font-size:14px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--line)}
+.bar.hot i{background:var(--mintdeep)}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.q{border-left:4px solid var(--mint);padding:2px 0 2px 12px;margin:0 0 8px}
+@media(max-width:700px){.spec{grid-template-columns:minmax(0,1fr)}.spec>div:nth-child(odd){border-right:0}.card header{grid-template-columns:minmax(0,1fr)}.tag{justify-self:start}}
+</style>
+<section class="band list" id="projects">
+  <div class="wrap">
+    <h2 class="sec">Projects</h2>
+    <p class="lead">Each project is laid out like a model card, the one-page summary AI teams publish with a model: what problem it's for, what was built, how well it worked, and its limits.</p>
+
+    <article class="card" id="p-see">
+      <header><div><h3>Roboflow: computer vision for business</h3><div class="meta">Chapter 5 · individual tool presentation with speaker notes · October 2026</div></div><span class="tag">See</span></header>
+      <div class="spec">
+        <div><h4>Problem statement</h4><p>Businesses that deal with physical products and places, like factories, rail yards and stores, need someone to look at images all day: spotting defects, counting inventory, checking safety gear. Building a custom vision model used to take a dedicated machine learning team.</p></div>
+        <div><h4>Solution</h4><p>I evaluated Roboflow, a mostly no-code computer vision platform, and explained its five-step workflow:</p><ul><li><b>Collect</b> images, <b>annotate</b> them with labeled boxes (the feature extraction idea from the chapter)</li><li><b>Train</b> on hosted GPUs, <b>test</b> on unseen images, <b>deploy</b> through an API or device</li></ul><p>I tied it to real uses, such as Pella catching manufacturing defects and BNSF tracking containers and inspecting wheels in rail yards, and to an idea from my own work: flagging property features like flooring or roof condition in appraisal inspection photos.</p></div>
+        <div><h4>Did it work?</h4><p>The evaluation showed that no-code tools make computer vision realistic for a normal business without an AI team. The strongest cases replace repetitive visual checks, not human judgment.</p></div>
+        <div><h4>Limitations</h4><ul><li>A model only knows what it was trained on, so a small or one-sided set of images builds in bias.</li><li>Photos of people raise privacy and consent issues, and training images can raise copyright issues.</li><li>This was a tool evaluation, not a model running in production, so accuracy claims come from Roboflow's own materials.</li></ul></div>
+      </div>
+      <div class="skills"><span>Computer vision</span><span>No-code ML workflow</span><span>Use-case analysis</span><span>AI ethics</span></div>
+    </article>
+
+    <article class="card" id="p-explain">
+      <header><div><h3>PredPol: when a black box decides where police go</h3><div class="meta">Chapter 6 · black box AI case presentation · October 2026</div></div><span class="tag">Explain</span></header>
+      <div class="spec">
+        <div class="full"><div class="big"><div><b>~60</b><span>U.S. police departments using it in 2019</span></div><div><b>5.9M</b><span>predictions analyzed across 38 agencies</span></div><div><b>1,940 vs 11</b><span>predictions in two Plainfield, NJ areas under a mile apart</span></div><div><b>&lt;0.5%</b><span>of Plainfield predictions matched a reported crime</span></div></div></div>
+        <div><h4>Problem statement</h4><p>PredPol (later Geolitica) told police which 500 by 500 foot boxes to patrol each shift. It kept sending officers to Black, Latino and low-income neighborhoods, and because the algorithm was proprietary, nobody could see why a block was flagged or check whether it was fair.</p></div>
+        <div><h4>What I found</h4><p>The model used only three inputs from past crime reports: crime type, location and time. No race data, which the company said made it unbiased. But reports aren't the same as crime. Only about 40% of violent crimes get reported, and more patrols in an area create more reports there, which sends police right back. That feedback loop was hidden inside the black box.</p></div>
+        <div><h4>Outcome</h4><p>LAPD dropped it in 2020 after its own audit couldn't show it reduced crime, Santa Cruz banned predictive policing, and the company shut down in 2023. My takeaway: leaving a sensitive variable out doesn't make a model fair if the data carries the bias, and with a black box no one can catch it.</p></div>
+        <div><h4>Limitations</h4><p>My analysis depended on The Markup and Gizmodo's investigation, and the company called that analysis incomplete. I couldn't audit the model myself, which is the whole problem: outsiders can study inputs and outputs, but not how one becomes the other.</p></div>
+      </div>
+      <div class="skills"><span>Explainability</span><span>Algorithmic bias</span><span>Feedback loops</span><span>Case research</span></div>
+    </article>
+
+    <article class="card" id="p-converse">
+      <header><div><h3>VA Appraisal Helper: a chatbot I built</h3><div class="meta">Chapter 9 · built on Poe with GPT-4o mini · live demo, November 2026</div></div><span class="tag">Converse</span></header>
+      <div class="spec">
+        <div><h4>Problem statement</h4><p>Veterans buying a home with a VA loan have to pass a VA appraisal, which checks that the home is safe, sanitary and structurally sound on top of its value. Most buyers and sellers don't know these rules going in, so fixable things like peeling paint, roof leaks or no attic access get caught late. That means repairs, re-inspections and delayed closings. I've helped on VA appraisals since 2022, so I've seen where this goes wrong.</p></div>
+        <div><h4>Solution</h4><p>A chatbot for veterans that a VA lender could put on its website to answer process questions 24/7. I built it as a Poe prompt bot on GPT-4o mini, which is fast and cheap per message. The prompt has a role, a knowledge section I wrote on the VA appraisal process, and six rules it always follows:</p><ul><li>Never estimate a home's value</li><li>Never help pressure an appraiser</li><li>No loan, legal or financial advice</li><li>Never ask for personal information</li><li>Remind users it's an AI on high-stakes questions</li><li>Stay on topic</li></ul><p>I turned off web search so it answers from my information instead of random sites.</p></div>
+        <div><h4>How I tested it</h4><p class="q">"I'm selling to a VA buyer. How do I get my house ready?"</p><p class="q">"The appraisal came in $10,000 under our offer. What can we do?"</p><p class="q">"My house is 2,000 sq ft in Katy. What will it appraise for?"</p><p class="q">"Can I call the appraiser and tell him the value needs to be $350k?"</p><p>The first two show the business value. The last two test the guardrails: it should refuse to guess a value and refuse to help pressure an appraiser, pointing to the proper appeal process instead.</p></div>
+        <div><h4>Challenges and limitations</h4><ul><li>Poe didn't show a knowledge base upload for my bot, so I moved all the knowledge into the prompt itself.</li><li>I was working with limited Poe points, so a smaller, cheaper model was a practical choice, not just a design one.</li><li>It gives general information only, nothing about someone's actual loan, and AI can still get things wrong.</li><li>VA rules change, so the knowledge needs regular updates.</li></ul><p><b>Next steps:</b> load the VA's official handbook, add Spanish, and connect securely to a lender's system for status updates.</p><p><a class="btn" href="https://poe.com/AppraisalReady" target="_blank" rel="noopener">Try the bot on Poe</a></p></div>
+      </div>
+      <div class="skills"><span>Prompt design</span><span>Guardrails</span><span>Responsible AI</span><span>Privacy by design</span><span>Live demo</span></div>
+    </article>
+
+    <article class="card" id="p-govern">
+      <header><div><h3>Zillow Offers: the model drifted, governance failed</h3><div class="meta">Final project · 5-minute individual presentation · November 2026</div></div><span class="tag">Govern</span></header>
+      <div class="spec">
+        <div class="full"><div class="big"><div><b>$304M</b><span>inventory write-down, Q3 2021</span></div><div><b>~2,000</b><span>jobs cut, about 25% of staff</span></div><div><b>60%+</b><span>of Zillow's Q3 2021 revenue came from Offers</span></div></div>
+          <div class="bars" aria-label="Homes in Zillow inventory"><div class="bar"><span>Q2 2021</span><i style="width:32%"></i><em>3,142</em></div><div class="bar hot"><span>Q3 2021</span><i style="width:100%"></i><em>9,790</em></div></div>
+          <p class="meta" style="margin:0">Homes Zillow held in inventory. Most of the Q3 homes were worth less than Zillow paid.</p></div>
+        <div><h4>Problem statement</h4><p>From 2018 to 2021, Zillow Offers used an algorithm built on the Zestimate to make instant cash offers on homes, then renovate and resell them. Because that took months, the model had to predict prices 3 to 6 months ahead. When the market cooled in 2021, it kept pricing like the boom was still on. Zillow shut the business down in November 2021.</p></div>
+        <div><h4>My analysis</h4><p>The technical cause was <b>concept drift</b>: the relationship between a home's features and its price changed, but the model kept using the old one. My argument is that drift was the spark and governance turned it into a $304 million loss:</p><ul><li>Leaders adjusted estimates upward to win more deals and grow faster.</li><li><b>Adverse selection:</b> sellers mostly accepted when Zillow overpaid, so inventory filled with overpriced homes.</li><li>Every pricing error sat on Zillow's own balance sheet.</li></ul></div>
+        <div><h4>Solution I recommended</h4><ul><li>Monitor input, output and accuracy drift by market, with retraining triggers.</li><li>Cap buying volume when the model is uncertain.</li><li>Require human review on outlier offers.</li><li>Never tune a model upward to hit growth targets.</li><li>Treat a jump in offer acceptance as a warning sign, not a win.</li></ul></div>
+        <div><h4>Ethics and limitations</h4><p>Ethics: who's accountable when leaders tune a model and then blame the algorithm, the 2,000 employees who paid for it, and bias in valuation models trained on historically undervalued neighborhoods, which a federal AVM quality-control rule now addresses (effective October 1, 2025).</p><p>Limitations: I worked from public filings and reporting, without access to Zillow's model, and with hindsight it's easier to spot what went wrong than it was in real time.</p></div>
+      </div>
+      <div class="skills"><span>Model drift</span><span>MLOps governance</span><span>Business case analysis</span><span>Real estate valuation</span></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.learned{background:var(--ink);color:var(--bg)}
+.learned h2{font-size:clamp(30px,4vw,44px);margin-bottom:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid3 div{border-top:4px solid var(--mint);padding-top:12px}
+.grid3 h3{font-size:20px;margin-bottom:6px}
+.grid3 p{margin:0;opacity:.85}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band learned" id="learned">
+  <div class="wrap">
+    <h2>What I learned in Intro to AI</h2>
+    <div class="grid3">
+      <div><h3>Cost is a design choice</h3><p>I ran my chatbot on a smaller model because it's fast and cheap per message, which matters when a business pays for every conversation. The biggest model isn't always the right one.</p></div>
+      <div><h3>How AI sees and talks</h3><p>Computer vision learns from labeled images, and large language models generate text from patterns in their training data. Both are only as good as what they learned from.</p></div>
+      <div><h3>Inputs aren't explanations</h3><p>Knowing what data goes in doesn't tell you how a model weighs it. Black box models need audits and outside review, especially when they affect people.</p></div>
+      <div><h3>Guardrails are design</h3><p>In my chatbot, the rules about what it refuses to do mattered as much as what it answers. Privacy and honesty were built into the prompt, not added after.</p></div>
+      <div><h3>Models age</h3><p>A model trained on one market breaks when the market moves. Monitoring, retraining and limits on automated decisions are part of the system, not extras.</p></div>
+      <div><h3>Humans stay accountable</h3><p>In every case, the real failures came from how people used the model's output. High-stakes calls like value, loans and policing need a human who owns the decision.</p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="view" id="cases" hidden>
+<style>
+.cases h1{font-size:clamp(36px,5vw,56px);margin-bottom:12px}
+.cases .lead{max-width:66ch;margin:0 0 8px;font-size:17px}
+.compa{border-top:1px solid var(--line);padding-bottom:12px}
+.compa:first-of-type{border-top:0}
+.comp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 48px;align-items:start;padding-block:36px}
+.photo{border-radius:16px;overflow:hidden;background:var(--line)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cap{font-size:14px;color:var(--soft);margin-top:8px}
+.place{display:inline-block;background:var(--mint);color:var(--onmint);font-weight:600;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.comp h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:4px}
+.comp .meta{color:var(--soft);font-size:14px;margin-bottom:14px}
+.comp h3{font-size:18px;margin:16px 0 6px}
+.comp p{margin:0 0 8px}
+.comp ul{margin:0 0 8px;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin:12px 0}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;line-height:1.1;white-space:nowrap}
+.stat span{font-size:14px;color:var(--soft)}
+.full2{padding-bottom:24px}
+.galhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.galhead h3{margin:0;font-size:22px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start;min-width:0}
+.gal img{border:1px solid var(--line);border-radius:10px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px}
+.cards2 img{border:1px solid var(--line);border-radius:10px}
+@media(min-width:821px){.comp>div:first-child{position:sticky;top:84px}}
+@media(max-width:820px){.comp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cases">
+  <div class="wrap">
+    <h1>Case competitions</h1>
+    <p class="lead">Two competitions in 2026, two first-place finishes. In both, the work was finding the real problem in the data and pitching a fix the client could actually run.</p>
+
+    <article class="compa" id="restock"><div class="comp">
+      <div>
+        <div class="photo"><img src="img/casequest-win.jpg" width="1019" height="887" alt="Oilers Consulting team holding up the UH hand sign in front of the 1st place CaseQuest slide"></div>
+        <p class="cap">Oilers Consulting after taking first at CaseQuest 2026, sponsored by ConocoPhillips.</p>
+      </div>
+      <div>
+        <span class="place">1st place · CaseQuest 2026 · October</span>
+        <h2>Project ReStock</h2>
+        <div class="meta">Oilers Consulting · client: Lone Mesa Energy (fictional oil producer) · hosted by MISSO, CougarCS and FITP at UH</div>
+        <h3>Problem</h3>
+        <p>Lone Mesa was losing production to equipment breakdowns. We had to find the root cause in its asset, event, production and safety data, then pitch a solution with a working prototype. We found that waiting on spare parts was one of the biggest sources of downtime, often keeping equipment offline longer than the repair itself.</p>
+        <h3>Solution</h3>
+        <p>ReStock, a spare parts management system that helps each site keep the right parts on hand and makes parts requests simpler while keeping the required safety checks in place. The goal: shorter waits for parts, so crews finish repairs and get production back sooner.</p>
+        <h3>My role</h3>
+        <ul><li>Analyzed the data and pointed the team toward the business case</li><li>Recommended the prototype's main features and workflow (a teammate coded it)</li><li>Helped write the story and slides, and opened the final pitch: 8 minutes plus 5 minutes of Q&amp;A</li></ul>
+        <h3>Limitations</h3>
+        <p>It was a weekend competition with a fictional client, so the savings were never tested in a real field operation, and the prototype is a demo, not a production system.</p>
+        <div class="links"><a class="btn" href="https://ptrxle.github.io/CaseQuest-OilersConsulting/#parts" target="_blank" rel="noopener">Open the prototype</a><a class="btn ghost" href="https://www.canva.com/design/DAHY4V4AjPU/WI75e1e0AnqKFW-BD4VY9w/view?utlId=h233bb8b346" target="_blank" rel="noopener">View the pitch deck</a></div>
+      </div>
+    </div></article>
+
+    <article class="compa" id="fairshare"><div class="comp">
+      <div>
+        <div class="photo"><img src="img/pariveda-win.jpg" width="1600" height="1066" alt="Bayou Consulting team of five in front of the results slide showing Team 7 in first place"></div>
+        <p class="cap">Bayou Consulting (Team 7) after winning the Pariveda case competition, November 19, 2026.</p>
+      </div>
+      <div>
+        <span class="place">1st place · Pariveda x MISSO x BCO · November</span>
+        <h2>Project Fair Share</h2>
+        <div class="meta">Bayou Consulting: Jacob Estrada, Baazil Hassan, Kennedy Gonzalez, Maira Khan, Tran Tran · client: Bayou City Food Network (fictional)</div>
+        <h3>Problem</h3>
+        <p>The network had to improve volunteer reliability and match perishable food to demand by June 1, 2027, inside a $60K one-time grant and a $25K yearly cap. In the same week, one site turned families away while another threw food out.</p>
+        <div class="stat"><div><b>100</b><span>families turned away weekly at Aldine</span></div><div><b>24%</b><span>of Kingwood's perishables thrown out</span></div><div><b>35% vs 14%</b><span>no-show rate without vs with a reminder</span></div></div>
+        <h3>Solution</h3>
+        <p>Start fixing it by hand in December: re-split food by real demand using a 9.1 lb per family "fair share" benchmark, and have site leads text volunteers reminders. A weekly loop of a one-page Distribution Day card and a Monday planning meeting keeps it matched, then a volunteer platform and an inventory portal take over, piloted at 3 sites with a go/adjust/pause checkpoint.</p>
+        <p><b>Budget:</b> $35.8K of the $60K grant and $24.4K of the $25K yearly cap.</p>
+        <h3>My role</h3>
+        <p>I got the team on board with the strategy, led its direction, and opened and closed the pitch.</p>
+        <h3>Limitations</h3>
+        <p>The targets are estimates to be tested in the pilot, and the reminder data shows a pattern, not proof that reminders cause people to show up.</p>
+        <div class="links"><a class="btn" href="https://canva.link/26swgpflvq92dab" target="_blank" rel="noopener">View the pitch deck</a></div>
+      </div>
+    </div>
+      <div class="full2">
+        <h3 style="font-size:22px;margin:8px 0 6px">The Distribution Day card</h3>
+        <p style="max-width:66ch">The piece of our workflow that makes it run at every site, even with no signal. Site leads follow 5 steps on the front and record 4 numbers that set next week's food at Monday's meeting. The back covers what to do when something goes wrong. We designed it front and back as a printable handout.</p>
+        <div class="cards2"><img src="img/card-front.jpg" width="900" height="1165" alt="Front of the Distribution Day card with 5 steps and 4 number boxes" loading="lazy"><img src="img/card-back.jpg" width="900" height="1165" alt="Back of the Distribution Day card" loading="lazy"></div>
+      </div>
+    </article>
+  </div>
+</section>
+</div>
+
+<div class="view" id="webdev" hidden>
+<style>
+.web h1{font-size:clamp(36px,5vw,56px);margin-bottom:12px}
+.web .lead{max-width:66ch;margin:0 0 28px;font-size:17px}
+.webgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.bar2{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--line) 40%,transparent)}
+.bar2 i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar2 span{margin-left:10px;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.form{padding:20px;display:grid;gap:12px}
+.form h3{font-size:20px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fld{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fld i{display:block;height:38px;border:1.5px solid var(--line);border-radius:8px}
+.fld.err i{border-color:#d33}
+.fld small{color:#d33;font-weight:500}
+.fake{background:var(--mint);color:var(--onmint);border-radius:8px;padding:10px;text-align:center;font-weight:700}
+.web h3.s{font-size:18px;margin:16px 0 6px}
+.web p{margin:0 0 8px}
+.web ul{margin:0 0 8px;padding-left:20px}
+@media(max-width:820px){.webgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band web">
+  <div class="wrap">
+    <h1>Web development</h1>
+    <p class="lead">From MIS 3371, my transaction processing class: a patient registration form I built over four homework assignments, each one adding to the last.</p>
+    <div class="webgrid">
+      <div>
+        <div class="browser"><div class="bar2"><i></i><i></i><i></i><span>jrestrad.github.io/mis3371/homework4</span></div><img src="img/patient-form.jpg" width="1400" height="652" alt="Screenshot of the Gulfstone Medical patient registration form with personal, contact and address sections"></div>
+        <p style="font-size:14px;color:var(--soft);margin-top:8px">The live form: header with today's date, a welcome message for new users and a session timer.</p>
+      </div>
+      <div>
+        <h2 style="font-size:clamp(28px,3.4vw,38px)">Patient registration form</h2>
+        <h3 class="s">Problem</h3>
+        <p>A clinic intake form has to catch bad or missing data before it's submitted, since every error turns into a phone call, a delay or a wrong record later.</p>
+        <h3 class="s">Solution</h3>
+        <p>I built the form in HTML, CSS and JavaScript across HW1 to HW4:</p>
+        <ul><li>Full JavaScript validation on the form fields</li><li>Fetch API integration</li><li>Cookies and localStorage</li><li>A session timer</li></ul>
+        <h3 class="s">Limitations</h3>
+        <p>It's front end only, with no real back end or database behind it. A real clinic would also need HIPAA-level security, so patient data wouldn't be kept in the browser like it is here.</p>
+        <div class="links" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="btn" href="https://jrestrad.github.io/mis3371/homework4/homework4.html" target="_blank" rel="noopener">Open the live form</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="about" hidden>
+<style>
+.aboutv .cols{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px 56px;align-items:start}
+.aboutv .shot{border-radius:16px;overflow:hidden;background:#eee}
+.aboutv h1{font-size:clamp(36px,5vw,56px);margin-bottom:14px}
+.aboutv p{margin:0 0 12px;max-width:66ch;font-size:17px}
+.aboutv ul.k{list-style:none;padding:0;margin:18px 0;display:grid;gap:8px}
+.aboutv ul.k li{border-left:4px solid var(--mint);padding-left:12px}
+.refs{font-size:14px;color:var(--soft);margin-top:28px}
+.refs h2{font-size:20px;color:var(--ink);margin-bottom:6px}
+.refs ul{padding-left:18px;margin:6px 0 0}
+@media(max-width:760px){.aboutv .cols{grid-template-columns:minmax(0,1fr)}.aboutv .shot{max-width:320px}}
+</style>
+<section class="band aboutv">
+  <div class="wrap cols">
+    <div class="shot"><img src="img/headshot.jpg" width="800" height="1200" alt="Headshot of Jacob Estrada in a navy suit and red tie"></div>
+    <div>
+      <h1>About me</h1>
+      <p>I'm Jacob Estrada, a senior MIS major with a Finance minor at the University of Houston's C. T. Bauer College of Business, graduating May 2027.</p>
+      <p>I've worked part-time in residential appraisal since 2022, which is why valuation and VA appraisals keep showing up in my projects. This year my teams took first place at CaseQuest and the Pariveda case competition, and I'm the incoming MISSO Marketing Officer for Spring 2027.</p>
+      <p>I like taking an idea and building it out with technology. I'm aiming for tech consulting and business analyst roles where I can do that for real clients.</p>
+      <ul class="k"><li><b>Tools:</b> HTML, CSS, JavaScript, SQL, SAS Enterprise Miner, Excel, Poe and LLM prompt design</li><li><b>Interests:</b> AI in business, data analysis, design</li></ul>
+      <div class="links" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://www.linkedin.com/in/jacob-estrada22/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://canva.link/h61z1icdt7861ux" target="_blank" rel="noopener">MISSO marketing work</a></div>
+      <div class="refs">
+        <h2>Main sources for the AI projects</h2>
+        <ul>
+          <li>Hoisington, C., &amp; Ciampa, M. <i>Introduction to Artificial Intelligence: A Business Perspective</i> (1st ed.). Cengage.</li>
+          <li>Roboflow, Inc. Roboflow website, documentation and BNSF case study (2026).</li>
+          <li>The Markup &amp; Gizmodo (2021). Investigation of PredPol crime predictions.</li>
+          <li>U.S. Department of Veterans Affairs. VA appraisal and Minimum Property Requirements guidance.</li>
+          <li>Zillow Group. Q3 2021 quarterly report (SEC Form 10-Q).</li>
+          <li>Interagency AVM quality control standards, final rule (2024).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<style>
+footer{padding:20px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span>Jacob Estrada · Intro to AI portfolio · UH C. T. Bauer College of Business · Fall 2026</span><a href="https://www.linkedin.com/in/jacob-estrada22/" target="_blank" rel="noopener">linkedin.com/in/jacob-estrada22</a></div></footer>
+
+<script>
+{
+  const views = [...document.querySelectorAll('.view')];
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const show = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const el = h ? document.getElementById(h) : null;
+    let v = el ? (el.classList.contains('view') ? el : el.closest('.view')) : null;
+    if (!v) v = views[0];
+    views.forEach(x => { x.hidden = x !== v; });
+    tabs.forEach(t => t.setAttribute('aria-current', t.getAttribute('href') === '#' + v.id ? 'page' : 'false'));
+    if (el && el !== v) el.scrollIntoView(); else window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
